@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas Impulse &amp; Momentum Challenge</title>
+<meta name="description" content="Interactive Grade 10 and 11 activity on units, momentum, impulse, and the impulse-momentum relationship.">
+<style>
+:root{--font:Inter,"SF Pro Text","Segoe UI Variable","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ --bg1:#07152e;--bg2:#17406b;--card:#fffdf8;--text:#17233b;--muted:#5b6579;--accent:#c62828;--accent2:#176b3a;--gold:#e8b030;--line:#d9dde6}
+body[data-theme="snowman"]{--bg1:#8fc9ee;--bg2:#e4f4fd;--card:#ffffff;--text:#123150;--muted:#52708a;--accent:#1565a8;--accent2:#c0392b;--line:#d3e4ef}
+body[data-theme="chimney"]{--bg1:#2a0f0c;--bg2:#6b2a1c;--card:#fff7ea;--text:#35180f;--muted:#7a5a4b;--accent:#a62c1c;--accent2:#2f6b2f;--line:#ecd9c2}
+body[data-theme="aurora"]{--bg1:#020817;--bg2:#08283a;--card:#0e1f33;--text:#e9fbf6;--muted:#9fc3c4;--accent:#0f8f78;--accent2:#7657d6;--line:#25465c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--text);background:linear-gradient(180deg,var(--bg1),var(--bg2)) fixed var(--bg1);min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased}
+#scene,#snow,#aurora{position:fixed;inset:0;pointer-events:none;z-index:0}
+#scene svg{position:absolute;bottom:0;left:0;width:100%;height:100%}
+#snow{width:100%;height:100%}
+#aurora{display:none;overflow:hidden}
+body[data-theme="aurora"] #aurora{display:block}
+#aurora i{position:absolute;left:-30%;width:160%;height:38vh;border-radius:50%;filter:blur(45px);opacity:.5;animation:wave 12s ease-in-out infinite alternate}
+#aurora i:nth-child(1){top:2%;background:linear-gradient(90deg,transparent,#31f2a6,#20c9d8,transparent)}
+#aurora i:nth-child(2){top:20%;background:linear-gradient(90deg,transparent,#8a5cff,#31f2a6,transparent);animation-delay:-5s}
+#aurora i:nth-child(3){top:44%;background:linear-gradient(90deg,transparent,#1fb6ff,#d65cff,transparent);opacity:.28;animation-delay:-9s}
+@keyframes wave{from{transform:translateX(-8%) rotate(-9deg) scaleY(.7)}to{transform:translateX(8%) rotate(7deg) scaleY(1.2)}}
+.fly{animation:fly 26s linear infinite}
+@keyframes fly{from{transform:translate(-420px,0)}50%{transform:translate(500px,-30px)}to{transform:translate(1460px,0)}}
+.flame{transform-origin:center bottom;transform-box:fill-box;animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scaleY(1.18) scaleX(.9)}}
+main,header{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:12px 16px}
+header{padding-top:calc(12px + env(safe-area-inset-top))}
+.top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--card);border-radius:16px;padding:10px 12px;box-shadow:0 6px 20px #0003}
+.top label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:4px}
+.spacer{flex:1}
+h1{margin:14px 0 4px;text-align:center;font-size:clamp(24px,5vw,38px);color:#fff;text-shadow:0 2px 10px #000a;letter-spacing:-.02em}
+.sub{text-align:center;color:#fff;text-shadow:0 1px 6px #000c;margin:0 0 6px;font-weight:500}
+body[data-theme="snowman"] h1,body[data-theme="snowman"] .sub{color:#0d3557;text-shadow:0 1px 8px #fff}
+.card{background:var(--card);border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 8px 26px #0003;border-top:5px solid var(--accent)}
+h2{margin:0 0 8px;font-size:21px}h3{margin:6px 0;font-size:17px}
+input,select,button,.btn{font:inherit;border-radius:11px;min-height:44px}
+input[type=text],select{border:2px solid var(--line);padding:8px 12px;background:var(--card);color:var(--text);width:100%}
+select option{color:#111;background:#fff}
+.top select{width:auto;min-height:38px;padding:4px 8px}
+input[type=range]{width:80px;min-height:30px}
+button,.btn{border:0;background:var(--accent);color:#fff;padding:9px 18px;font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation}
+button.alt,.btn.alt{background:var(--accent2)}
+button.ghost,.btn.ghost{background:transparent;color:var(--text);border:2px solid var(--line)}
+.top button,.top .btn{min-height:38px;padding:4px 12px;font-size:14px}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.field label{display:block;font-weight:650;margin-bottom:4px}
+.photo{width:min(260px,100%);aspect-ratio:1;border-radius:16px;border:3px dashed var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--muted);text-align:center}
+.photo video,.photo img{width:100%;height:100%;object-fit:cover}
+.photo video{transform:scaleX(-1)}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+nav button{background:var(--card);color:var(--text);font-size:13px;padding:6px 4px;flex-direction:column;gap:0;line-height:1.25;border:2px solid transparent}
+nav button[aria-current="step"]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.q{border:2px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+.q.ok{border-color:#23a45b}.q.no{border-color:#e0453a}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin:8px 0}
+.opts button{background:transparent;color:var(--text);border:2px solid var(--line);justify-content:flex-start;text-align:left;font-weight:500}
+.opts button[aria-pressed="true"]{border-color:var(--gold);background:#e8b03033;font-weight:700}
+.opts button.right{border-color:#23a45b;background:#23a45b30}
+.opts button.wrong{border-color:#e0453a;background:#e0453a30}
+.opts button:disabled{opacity:.85}
+.answer{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.answer input{width:190px;font-size:18px}
+.given{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border:1.5px solid var(--line);border-radius:99px;padding:2px 12px;font-weight:600;font-size:14px}
+.formula{text-align:center;font-size:22px;font-weight:750;border:2px dashed var(--gold);border-radius:12px;padding:8px;margin:8px 0}
+.fb{margin-top:8px;font-weight:600;white-space:pre-line}
+.tools{margin-top:10px}
+.pad canvas{display:block;width:100%;height:200px;background:#fff;border:2px solid var(--line);border-radius:12px;touch-action:none;cursor:crosshair;margin-top:8px}
+.keys{display:grid;grid-template-columns:repeat(3,64px);gap:6px;margin-top:8px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.badges canvas{width:150px;height:150px}
+.pop{animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
+#pngPreview{width:100%;max-width:600px;display:block;margin:12px auto;border-radius:14px;box-shadow:0 8px 24px #0005}
+.big{font-size:18px;padding:14px 24px;width:100%;max-width:600px}
+.center{text-align:center;justify-content:center}
+.muted{color:var(--muted);font-size:14px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111d;color:#fff;padding:10px 18px;border-radius:99px;z-index:5;display:none;max-width:92%;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:520px){nav button{font-size:11px}.card{padding:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}#snow{display:none}}
+</style>
+</head>
+<body data-theme="santa">
+<div id="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="scene" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header>
+ <div class="top">
+  <a class="btn ghost" id="home" href="index.html">🏠 Home</a>
+  <label>Theme
+   <select id="theme">
+    <option value="santa">Santa &amp; Reindeer</option>
+    <option value="snowman">Snowman</option>
+    <option value="chimney">Christmas Chimney</option>
+    <option value="aurora">Northern Aurora</option>
+   </select></label>
+  <span class="spacer"></span>
+  <label>Music
+   <select id="song"><option value="">Off</option><option value="jingle">Jingle Bells</option><option value="deck">Deck the Halls</option></select></label>
+  <label>🔊<input type="range" id="vol" min="0" max="100" value="45" aria-label="Volume"></label>
+  <button class="ghost" id="sfx" aria-pressed="true">Sounds: On</button>
+ </div>
+ <h1>🎄 Impulse &amp; Momentum Challenge</h1>
+ <p class="sub">Grade 10 &amp; 11 · 4 Parts · 20 Points · Pass: 15</p>
+</header>
+
+<main>
+ <section class="card" id="setup">
+  <h2>Student Information</h2>
+  <div class="grid">
+   <div class="field"><label for="name">Name</label><input type="text" id="name" maxlength="40" autocomplete="name" placeholder="Write your full name"></div>
+   <div class="field"><label for="grade">Grade</label><select id="grade"><option value="">Choose grade</option><option>10</option><option>11</option></select></div>
+   <div class="field"><label for="section">Section</label><select id="section"><option value="">Choose section</option><option>Kings</option><option>Ezra</option><option>Chronicles</option><option>Daniel</option><option>Ezekiel</option></select></div>
+  </div>
+  <div id="selfieHome"></div>
+  <div class="row"><button id="start">Start Activity ▶</button></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+  <h3>Continue saved progress</h3>
+  <div class="row">
+   <button class="alt" id="resume" hidden>Resume from this device</button>
+   <button class="ghost" id="loadBtn">📂 Load Saved File</button>
+   <input type="file" id="loadFile" accept=".json,application/json" hidden>
+  </div>
+  <p class="muted" id="dbLine"></p>
+ </section>
+
+ <div id="selfieBox">
+  <h3>Selfie (added to your summary)</h3>
+  <div class="photo" id="photo"><span>📷<br>No photo yet</span></div>
+  <div class="row">
+   <button type="button" class="alt" id="camOpen">Open Camera</button>
+   <button type="button" id="camSnap" hidden>📸 Capture</button>
+   <button type="button" class="ghost" id="camUpload">Upload / Phone Camera</button>
+   <input type="file" id="camFile" accept="image/*" capture="user" hidden>
+  </div>
+ </div>
+
+ <div id="activity" hidden>
+  <nav id="nav" aria-label="Parts"></nav>
+  <p class="sub" id="who"></p>
+  <section class="card" id="partCard"></section>
+  <section class="card" id="summary" hidden>
+   <h2 id="sumTitle">Summary</h2>
+   <div class="badges" id="sumBadges"></div>
+   <div id="sumSelfie"></div>
+   <img id="pngPreview" alt="Your activity summary">
+   <div class="row center"><button class="big" id="download">Click Here to Download the Summary</button></div>
+   <p class="muted center">On iPhone or iPad you can also press and hold the picture to save it.</p>
+   <div class="row center">
+    <button class="ghost" id="saveSum">💾 Save Progress File</button>
+    <button class="ghost" id="csv">Export Attempt Database (CSV)</button>
+    <button class="alt" id="again">Start a New Attempt</button>
+   </div>
+  </section>
+ </div>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ---------- Settings (edit here if needed) ---------- */
+const CONFIG = { home:"index.html", pass:15, perPart:5 };
+const UNITS = {
+  mass:"Kilogram (kg)", velocity:"Meter per second (m/s)",
+  impulse:"Kilogram × meter per second (kg·m/s)", momentum:"Newton × second (N·s)",
+  force:"Newton (N)", time:"Second (s)"
+};
+const PARTS = [
+  {title:"Units", badge:"UNIT EXPERT", color:"#c62828"},
+  {title:"Momentum", badge:"MOMENTUM PRO", color:"#176b3a"},
+  {title:"Impulse", badge:"IMPULSE ACE", color:"#1565a8"},
+  {title:"Impulse = Momentum", badge:"LINK CHAMPION", color:"#6a3fb5"}
+];
+const SECTIONS = ["Kings","Ezra","Chronicles","Daniel","Ezekiel"];
+const KEY_SAVE="impmom.save.v1", KEY_DB="impmom.db.v1", KEY_PREF="impmom.pref.v1", KEY_LAST="impmom.latestResult";
+
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n;};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}};
+const rand=(a,b,step=1)=>+(a+Math.floor(Math.random()*(Math.floor((b-a)/step)+1))*step).toFixed(2);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const round2=x=>Math.round((x+Number.EPSILON)*100)/100;
+const fmt=x=>String(round2(x));
+
+let state=null, live=null, viewing=0, selfie="", unsaved=false;
+
+function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",3500);}
+
+/* ---------- Sound ---------- */
+let ac=null, sfxOn=true, musicTimer=null, musicGain=null;
+function audio(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C();musicGain=ac.createGain();musicGain.connect(ac.destination);setVol();}if(ac.state==="suspended")ac.resume();return ac;}
+function setVol(){if(musicGain)musicGain.gain.value=$("vol").value/100;}
+function tone(freq,start,dur,type="sine",level=.2,out){const a=ac,o=a.createOscillator(),g=a.createGain(),t=a.currentTime+start;
+ o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(level,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);g.connect(out||a.destination);o.start(t);o.stop(t+dur+.05);}
+function sound(kind){if(!sfxOn||!audio())return;const v=$("vol").value/100;if(!v)return;
+ const S={click:[[660,0,.07]],ok:[[784,0,.15],[1047,.12,.25]],no:[[220,0,.2],[165,.18,.3]],badge:[[523,0,.15],[659,.13,.15],[784,.26,.15],[1047,.39,.5]]};
+ S[kind].forEach(([f,s,d])=>tone(f,s,d,kind==="no"?"triangle":"sine",.35*v));}
+const N={B3:246.9,C:261.6,D:293.7,E:329.6,F:349.2,G:392};
+const SONGS={ /* traditional 19th-century melodies: [note, beats] */
+ jingle:"E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2",
+ deck:"G1.5 F.5 E1 D1 C1 D1 E1 C1 D.5 E.5 F.5 D.5 E1.5 D.5 C1 B31 C2"};
+function playSong(){clearTimeout(musicTimer);if(musicGain){musicGain.disconnect();}
+ const key=$("song").value;if(!key||!audio())return;musicGain=ac.createGain();musicGain.connect(ac.destination);setVol();
+ let t=0;const beat=.28;
+ SONGS[key].split(" ").forEach(tok=>{const name=tok.startsWith("B3")?"B3":tok[0];const len=parseFloat(tok.slice(name.length));
+  tone(N[name]*2,t,len*beat*.95,"triangle",.14,musicGain);t+=len*beat;});
+ musicTimer=setTimeout(playSong,(t+1)*1000);}
+
+/* ---------- Themes and scenery ---------- */
+const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-8" y="60" width="16" height="26" fill="#5b3a1e"/><path d="M0-70L38-18H20L52 24H30L64 66H-64L-30 24H-52L-20-18H-38Z" fill="#1f6b3d"/><circle cx="-14" cy="-6" r="6" fill="#e8b030"/><circle cx="18" cy="30" r="6" fill="#d83a34"/><circle cx="-28" cy="48" r="6" fill="#4aa8e8"/><path d="M0-86l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffd54a"/></g>`;
+const ground=`<path d="M0 520Q250 470 500 515T1000 500V600H0Z" fill="#f4faff"/>`;
+const deer=x=>`<g transform="translate(${x} 0)" fill="#8a5a33" stroke="#8a5a33" stroke-linecap="round"><ellipse cx="0" cy="0" rx="30" ry="15"/><path d="M-18 8l-16 26M-6 10l-4 28M14 10l12 26M24 6l24 18" stroke-width="5" fill="none"/><path d="M22-6L38-28" stroke-width="12"/><ellipse cx="46" cy="-32" rx="15" ry="9"/><path d="M38-40l-8-24m4 12l-12-6M46-40l6-24m-3 12l12-8" stroke-width="3" fill="none"/><circle cx="50" cy="-35" r="2.5" fill="#111" stroke="none"/></g>`;
+const SCENES={
+ santa:`<circle cx="860" cy="90" r="46" fill="#fff4c2"/><g transform="translate(0 130)"><g class="fly"><path d="M60 6C120-6 180 0 330 0" stroke="#e8b030" stroke-width="3" fill="none"/><path d="M-30 5Q-40 45 10 45H75Q100 42 98 15L70 20H10Z" fill="#b51f24"/><path d="M-20 56H95q16 0 14-18" stroke="#e8b030" stroke-width="5" fill="none"/><circle cx="-8" cy="-2" r="22" fill="#7a5230"/><path d="M18 22Q20-18 40-18T62 22Z" fill="#d32f2f"/><circle cx="40" cy="-30" r="14" fill="#f2c29b"/><path d="M27-27q13 36 27 0q-13 10-27 0z" fill="#fff"/><path d="M26-38Q38-66 62-46L54-38Z" fill="#d32f2f"/><circle cx="63" cy="-45" r="6" fill="#fff"/><circle cx="35" cy="-33" r="2" fill="#111"/><circle cx="46" cy="-33" r="2" fill="#111"/>${deer(190)}${deer(300)}</g></g>${ground}${tree(70,440,1)}${tree(930,430,1.15)}`,
+ snowman:`${ground}${tree(920,435,1.1)}${tree(830,470,.7)}<g transform="translate(110 420)" stroke="#9cc3dd" stroke-width="3" fill="#fff"><circle cy="70" r="62"/><circle cy="-14" r="44"/><circle cy="-82" r="31"/><path d="M-40-20L-92-56M40-20L92-50" stroke="#6b4423" stroke-width="6"/><rect x="-24" y="-146" width="48" height="38" fill="#1d2b3a" stroke="none"/><rect x="-38" y="-112" width="76" height="9" fill="#1d2b3a" stroke="none"/><rect x="-24" y="-120" width="48" height="8" fill="#c0392b" stroke="none"/><path d="M-30-60Q0-42 30-60L32-48Q0-30-32-48ZM14-50l18 46-17 4-14-44z" fill="#c0392b" stroke="none"/><g fill="#14202c" stroke="none"><circle cx="-11" cy="-90" r="4"/><circle cx="11" cy="-90" r="4"/><circle cy="-22" r="5"/><circle cy="0" r="5"/><circle cy="22" r="5"/></g><path d="M0-82l34 8-34 5z" fill="#f08a24" stroke="none"/></g>`,
+ chimney:`<defs><pattern id="brick" width="60" height="30" patternUnits="userSpaceOnUse"><rect width="60" height="30" fill="#e0c3a8"/><path d="M2 2h56v11H2zM-28 17h56v11h-56zM32 17h56v11H32z" fill="#9c3b26"/></pattern></defs><rect y="545" width="1000" height="55" fill="#4a2414"/><g transform="translate(40 250)"><rect x="45" y="-250" width="170" height="260" fill="url(#brick)"/><rect width="260" height="300" fill="url(#brick)"/><rect x="-18" y="-4" width="296" height="26" rx="4" fill="#5a2e16"/><path d="M60 300V170Q130 90 200 170V300Z" fill="#1b0b06"/><path class="flame" d="M90 288Q70 240 112 195Q108 232 132 225Q128 190 148 170Q190 235 170 288Z" fill="#ff7a18"/><path class="flame" d="M112 288Q100 260 132 232Q160 262 150 288Z" fill="#ffd23f"/><path d="M80 292l100-14M80 278l100 14" stroke="#6b3d1e" stroke-width="12"/><g stroke="#fff" stroke-width="3"><path d="M20 30h34v50q0 24-30 22-20-6-6-20l2-4z" fill="#c62828"/><path d="M204 30h34v50l4 4q14 14-6 20-32 2-32-22z" fill="#2f7a3b"/></g></g>${tree(900,455,1.25)}`,
+ aurora:`<g fill="#fff">${Array.from({length:60},(_,i)=>`<circle cx="${(i*167)%1000}" cy="${(i*i*53+i*29)%400}" r="${1+i%3*.6}"/>`).join("")}</g><path d="M0 520L180 360 300 480 470 320 650 500 800 380 1000 520V600H0Z" fill="#0b2233"/><path d="M0 545Q250 500 520 540T1000 525V600H0Z" fill="#cfeef2"/>${tree(80,465,.8)}${tree(150,490,.55)}${tree(925,455,.95)}`
+};
+function setTheme(t){if(!SCENES[t])t="santa";document.body.dataset.theme=t;$("theme").value=t;
+ $("scene").innerHTML=`<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice">${SCENES[t]}</svg>`;
+ store.set(KEY_PREF,{theme:t});if(state&&allDone())renderSummary();}
+(function snow(){const c=$("snow"),x=c.getContext("2d");let W,H;const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight;};size();addEventListener("resize",size);
+ const f=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.5,s:.0005+Math.random()*.0012}));
+ (function draw(t){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.8)";f.forEach(p=>{p.y=(p.y+p.s)%1;x.beginPath();x.arc(p.x*W+Math.sin((t||0)/900+p.r*9)*12,p.y*H,p.r,0,7);x.fill();});requestAnimationFrame(draw);})();})();
+
+/* ---------- Question generators ---------- */
+function makeUnits(){
+ const wrong={mass:["Newton (N)","Meter (m)","Kilogram per meter (kg/m)","Joule (J)"],
+  velocity:["Meter per second squared (m/s²)","Meter (m)","Second per meter (s/m)","Newton (N)"],
+  impulse:["Newton (N)","Newton per second (N/s)","Meter per second (m/s)","Kilogram (kg)","Joule (J)"],
+  momentum:["Newton per second (N/s)","Newton (N)","Newton × meter (N·m)","Meter per second (m/s)","Kilogram (kg)"],
+  force:["Newton × second (N·s)","Joule (J)","Kilogram (kg)","Pascal (Pa)"],
+  time:["Meter (m)","Meter per second (m/s)","Hertz (Hz)","Newton × second (N·s)"]};
+ const keys=shuffle(["impulse","momentum",...shuffle(["mass","velocity","force","time"]).slice(0,3)]);
+ return keys.map(k=>({type:"mc",prompt:`What is the unit of ${k.toUpperCase()}?`,key:k,answer:UNITS[k],
+  options:shuffle([UNITS[k],...shuffle(wrong[k]).slice(0,3)])}));
+}
+const VARS={p:["momentum","p","kg·m/s"],I:["impulse","I","N·s"],F:["force","F","N"],t:["time","t","s"],m:["mass","m","kg"],v:["velocity","v","m/s"]};
+const OBJ=["a sled","a gift crate","a toy train","a delivery cart","a loaded sleigh","a giant snowball"];
+function balanced(list){return shuffle([...list,...shuffle(list).slice(0,CONFIG.perPart-list.length)]);}
+function numQ(story,given,miss,value,solution){
+ return {type:"num",prompt:`${story} Find the ${VARS[miss][0]} (${VARS[miss][1]}).`,
+  given:Object.entries(given).map(([k,v])=>`${VARS[k][1]} = ${v} ${VARS[k][2]}`),miss,answer:round2(value),exact:value,solution};
+}
+function makeMomentum(){return balanced(["p","m","v"]).map(miss=>{
+ const o=pick(OBJ),m=rand(2,60,.5),v=rand(2,25,.5),p=round2(m*v);
+ if(miss==="p")return numQ(`${cap(o)} is in motion.`,{m,v},miss,m*v,`p = m × v = ${m} × ${v} = ${fmt(m*v)} kg·m/s`);
+ if(miss==="m")return numQ(`${cap(o)} is in motion.`,{p,v},miss,p/v,`m = p ÷ v = ${p} ÷ ${v} = ${fmt(p/v)} kg`);
+ return numQ(`${cap(o)} is in motion.`,{p,m},miss,p/m,`v = p ÷ m = ${p} ÷ ${m} = ${fmt(p/m)} m/s`);});}
+function makeImpulse(){return balanced(["I","F","t"]).map(miss=>{
+ const o=pick(OBJ),F=rand(5,400,5),t=rand(.2,12,.2),I=round2(F*t),s=`A force acts on ${o}.`;
+ if(miss==="I")return numQ(s,{F,t},miss,F*t,`I = F × t = ${F} × ${t} = ${fmt(F*t)} N·s`);
+ if(miss==="F")return numQ(s,{I,t},miss,I/t,`F = I ÷ t = ${I} ÷ ${t} = ${fmt(I/t)} N`);
+ return numQ(s,{I,F},miss,I/F,`t = I ÷ F = ${I} ÷ ${F} = ${fmt(I/F)} s`);});}
+function makeLink(){return balanced(["F","t","m","v"]).map(miss=>{
+ const o=pick(OBJ),s=`${cap(o)} starts from rest and is pushed by a steady net force; v is its final velocity.`;
+ let F,t,m,v,val;
+ do{F=rand(10,300,5);t=rand(.5,10,.5);m=rand(2,60,1);v=rand(2,25,1);
+  val=miss==="F"?m*v/t:miss==="t"?m*v/F:miss==="m"?F*t/v:F*t/m;}while(val<.5||val>1000);
+ const sol={F:`F = (m × v) ÷ t = (${m} × ${v}) ÷ ${t}`,t:`t = (m × v) ÷ F = (${m} × ${v}) ÷ ${F}`,
+  m:`m = (F × t) ÷ v = (${F} × ${t}) ÷ ${v}`,v:`v = (F × t) ÷ m = (${F} × ${t}) ÷ ${m}`}[miss];
+ const given={F,t,m,v};delete given[miss];
+ return numQ(s,given,miss,val,`${sol} = ${fmt(val)} ${VARS[miss][2]}`);});}
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const MAKERS=[makeUnits,makeMomentum,makeImpulse,makeLink];
+const FORMULAS=["","p = m × v","I = F × t","F × t = m × v"];
+const HELP=["Choose the correct unit, then press Check Answer.",
+ "Momentum = mass × velocity. Solve for the missing variable. (1 kg·m/s equals 1 N·s.)",
+ "Impulse = force × time. Solve for the missing variable.",
+ "Impulse = momentum change. From rest, F × t = m × v."];
+
+/* ---------- State ---------- */
+const newState=(name,grade,section)=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,grade,section,started:new Date().toISOString(),finished:"",parts:[null,null,null,null]});
+const doneCount=()=>state.parts.filter(Boolean).length;
+const allDone=()=>doneCount()===4;
+const total=()=>state.parts.reduce((s,p)=>s+(p?p.score:0),0);
+const isMaster=()=>allDone()&&total()===4*CONFIG.perPart;
+const slug=s=>s.replace(/[^\p{L}\p{N}]+/gu,"_").replace(/^_|_$/g,"")||"student";
+
+/* ---------- Save and load ---------- */
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16);}
+function packet(){const data={state,selfie};return {app:"impulse-momentum",version:1,data,check:hash(JSON.stringify(data))};}
+function autoSave(){if(!state||!doneCount())return;if(!store.set(KEY_SAVE,packet()))toast("This browser blocked device storage. Use Save Progress File.");}
+function readPacket(o){
+ if(!o||o.app!=="impulse-momentum"||!o.data||o.check!==hash(JSON.stringify(o.data)))return null;
+ const s=o.data.state;
+ if(!s||typeof s.name!=="string"||!SECTIONS.includes(s.section)||!Array.isArray(s.parts)||s.parts.length!==4)return null;
+ for(const p of s.parts){if(p===null)continue;if(!p||!Array.isArray(p.items)||p.items.length!==CONFIG.perPart)return null;p.score=p.items.filter(i=>i.correct===true).length;}
+ return o.data;
+}
+function download(blob,name){const u=URL.createObjectURL(blob),a=el("a",{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);}
+function saveFile(){if(!state||!doneCount())return toast("Complete a part first, then save.");
+ download(new Blob([JSON.stringify(packet())],{type:"application/json"}),`ImpulseMomentum_${slug(state.name)}_${doneCount()}of4.json`);unsaved=false;toast("Progress file saved. Keep it to continue later.");}
+function restore(data){state=data.state;selfie=/^data:image\/(jpeg|png);base64,/.test(data.selfie||"")?data.selfie:"";live=null;
+ $("name").value=state.name;$("grade").value=state.grade;$("section").value=state.section;showPhoto();if(allDone())record();enter();toast(`Progress loaded: ${doneCount()} of 4 parts done.`);}
+
+/* ---------- Attempt database (stored on this device) ---------- */
+const db=()=>{const d=store.get(KEY_DB);return Array.isArray(d)?d:[];};
+function record(){const d=db();if(d.some(r=>r.id===state.id))return;
+ d.push({id:state.id,name:state.name,grade:state.grade,section:state.section,finished:state.finished,parts:state.parts.map(p=>p.score),score:total(),passed:total()>=CONFIG.pass,master:isMaster()});
+ store.set(KEY_DB,d);}
+function stats(){const d=db(),mine=d.filter(r=>String(r.name).trim().toLowerCase()===state.name.trim().toLowerCase()&&r.section===state.section);
+ return {all:d.length,mine,best:mine.length?Math.max(...mine.map(r=>r.score)):total(),attempt:mine.findIndex(r=>r.id===state.id)+1};}
+function dbLine(){$("dbLine").textContent=`Activity completed ${db().length} time(s) on this device.`;}
+function exportCSV(){const q=v=>{let s=String(v);if(/^[=+\-@]/.test(s))s="'"+s;return `"${s.replace(/"/g,'""')}"`;};
+ const rows=[["Name","Grade","Section","Finished","Part 1","Part 2","Part 3","Part 4","Score","Result","Master"],
+  ...db().map(r=>[r.name,r.grade,r.section,r.finished,...r.parts,r.score,r.passed?"Passed":"Not passed",r.master?"Yes":"No"])];
+ download(new Blob(["\ufeff"+rows.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv"}),"ImpulseMomentum_attempts.csv");}
+
+/* ---------- Selfie ---------- */
+let stream=null;
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}$("camSnap").hidden=true;$("camOpen").hidden=false;}
+function showPhoto(){const p=$("photo");p.replaceChildren(selfie?el("img",{src:selfie,alt:"Your selfie"}):el("span",{textContent:"📷 No photo yet"}));$("camOpen").textContent=selfie?"Retake with Camera":"Open Camera";}
+async function openCam(){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast("Live camera isn't available here. Use Upload / Phone Camera.");return;}
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});
+  const v=el("video",{autoplay:true,muted:true,playsInline:true});v.srcObject=stream;$("photo").replaceChildren(v);v.play().catch(()=>{});
+  $("camSnap").hidden=false;$("camOpen").hidden=true;}
+ catch(e){toast("Camera not allowed or not found. Use Upload / Phone Camera.");}
+}
+function toSquare(src,w,h,mirror){const c=el("canvas",{width:600,height:600}),x=c.getContext("2d"),s=Math.min(w,h);
+ if(mirror){x.translate(600,0);x.scale(-1,1);}x.drawImage(src,(w-s)/2,(h-s)/2,s,s,0,0,600,600);return c.toDataURL("image/jpeg",.85);}
+function setSelfie(url){selfie=url;showPhoto();sound("ok");if(state){autoSave();if(doneCount())unsaved=true;if(allDone())renderSummary();}}
+function snap(){const v=$("photo").querySelector("video");if(!v||!v.videoWidth)return toast("Camera is still starting. Try again.");const u=toSquare(v,v.videoWidth,v.videoHeight,true);stopCam();setSelfie(u);}
+function upload(file){if(!file)return;const u=URL.createObjectURL(file),i=new Image();
+ i.onload=()=>{stopCam();setSelfie(toSquare(i,i.naturalWidth,i.naturalHeight,false));URL.revokeObjectURL(u);};
+ i.onerror=()=>{toast("That file isn't a readable picture.");URL.revokeObjectURL(u);};i.src=u;}
+
+/* ---------- Badges (drawn on canvas) ---------- */
+function star(x,cx,cy,r,color){x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;x.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q);}x.closePath();x.fillStyle=color;x.fill();}
+function fitText(x,text,cx,cy,max,size,weight=700){do{x.font=`${weight} ${size}px Inter,"Segoe UI",Roboto,Arial,sans-serif`;if(x.measureText(text).width<=max)break;size--;}while(size>8);
+ while(x.measureText(text).width>max&&text.length>2)text=text.slice(0,-2)+"…";x.fillText(text,cx,cy);}
+function drawBadge(x,cx,cy,r,i){const master=i==="master",color=master?"#9b1b30":PARTS[i].color;
+ x.save();x.textAlign="center";x.textBaseline="middle";
+ x.beginPath();for(let k=0;k<48;k++){const a=k*Math.PI/24,q=k%2?r*.91:r;x.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q);}x.closePath();x.fillStyle="#e8b030";x.fill();
+ x.beginPath();x.arc(cx,cy,r*.82,0,7);x.fillStyle=color;x.fill();x.lineWidth=r*.025;x.strokeStyle="#fff";x.stroke();
+ star(x,cx,cy-r*.5,r*.2,"#ffd95a");x.fillStyle="#fff";
+ fitText(x,master?"MASTER":`PART ${i+1}`,cx,cy-r*.17,r*1.4,Math.round(r*(master?.3:.2)),800);
+ fitText(x,master?"PERFECT 20/20":PARTS[i].badge,cx,cy+r*.09,r*1.45,Math.round(r*.15));
+ x.fillStyle="#ffe9a8";fitText(x,state.name,cx,cy+r*.34,r*1.3,Math.round(r*.18),800);
+ if(!master){x.fillStyle="#fff";fitText(x,`${state.parts[i].score}/${CONFIG.perPart}`,cx,cy+r*.58,r,Math.round(r*.15));}
+ x.restore();}
+function badgeCanvas(i){const c=el("canvas",{width:300,height:300,className:"pop"});c.setAttribute("role","img");c.setAttribute("aria-label",(i==="master"?"Master":PARTS[i].badge)+" badge for "+state.name);drawBadge(c.getContext("2d"),150,150,145,i);return c;}
+
+/* ---------- Activity screens ---------- */
+function enter(){stopCam();$("setup").hidden=true;$("activity").hidden=false;
+ $("who").textContent=`${state.name} · Grade ${state.grade} · ${state.section}`;
+ viewing=allDone()?4:state.parts.findIndex(p=>!p);show(viewing);}
+function renderNav(){const n=$("nav");n.replaceChildren();const next=state.parts.findIndex(p=>!p);
+ [...PARTS,{title:"Summary"}].forEach((p,i)=>{const done=i<4&&state.parts[i],open=i<4?(done||i===next):allDone();
+  const b=el("button",{type:"button",disabled:!open},el("b",{textContent:i<4?`${done?"✅":open?"▶":"🔒"} Part ${i+1}`:"🏆 Result"}),el("small",{textContent:done?`${done.score}/${CONFIG.perPart}`:i===3?"I = p":p.title}));
+  if(i===viewing)b.setAttribute("aria-current","step");b.onclick=()=>{sound("click");show(i);};n.append(b);});}
+function show(i){viewing=i;renderNav();const sum=i===4;$("partCard").hidden=sum;$("summary").hidden=!sum;
+ if(sum){$("sumSelfie").append($("selfieBox"));renderSummary();}else{stopCam();renderPart(i);}
+ $("selfieBox").hidden=!sum;window.scrollTo({top:0});}
+
+function renderPart(i){
+ const card=$("partCard"),done=state.parts[i];card.replaceChildren();
+ if(!done&&(!live||live.part!==i||live.id!==state.id))live={part:i,id:state.id,items:MAKERS[i]()};
+ const items=done?done.items:live.items;
+ card.append(el("h2",{textContent:`Part ${i+1}: ${PARTS[i].title} (${CONFIG.perPart} points)`}),el("div",{textContent:HELP[i]}));
+ if(FORMULAS[i])card.append(el("div",{className:"formula",textContent:FORMULAS[i]}),el("div",{className:"muted",textContent:"Round your answer to two decimal places if needed. Each question can be checked once."}));
+ else card.append(el("div",{className:"muted",textContent:"Each question can be checked once."}));
+ items.forEach((q,n)=>card.append(questionBox(q,n,i)));
+ const foot=el("div",{id:"foot"});card.append(foot);if(done)renderFoot(i,false);
+}
+function questionBox(q,n,part){
+ const box=el("div",{className:"q"}),fb=el("div",{className:"fb"});fb.setAttribute("aria-live","polite");
+ box.append(el("h3",{textContent:`${n+1}. ${q.prompt}`}));
+ const check=el("button",{type:"button",textContent:"Check Answer"});
+ const finish=()=>{box.classList.add(q.correct?"ok":"no");
+  fb.textContent=q.type==="mc"?(q.correct?"✅ Correct!":`❌ Not quite. Correct unit: ${q.answer}`)+(q.key==="impulse"||q.key==="momentum"?"\nNote: 1 N·s equals 1 kg·m/s.":"")
+   :(q.correct?"✅ Correct!\n":`❌ Your answer: ${q.chosen}. Correct answer: ${q.answer} ${VARS[q.miss][2]}\n`)+q.solution;
+  check.hidden=true;};
+ const grade=()=>{finish();sound(q.correct?"ok":"no");if(live.items.every(x=>x.done))completePart(part);};
+ if(q.type==="mc"){
+  const opts=el("div",{className:"opts"});let sel=null;
+  const btns=q.options.map((o,k)=>{const b=el("button",{type:"button",textContent:`${"ABCD"[k]}. ${o}`});b.setAttribute("aria-pressed","false");
+   b.onclick=()=>{sel=o;btns.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));sound("click");};return b;});
+  const mark=()=>btns.forEach((b,k)=>{b.disabled=true;if(q.options[k]===q.answer)b.classList.add("right");else if(q.options[k]===q.chosen)b.classList.add("wrong");});
+  opts.append(...btns);box.append(opts,check,fb);
+  check.onclick=()=>{if(q.done)return;if(sel===null)return toast("Choose an answer first.");q.chosen=sel;q.done=true;q.correct=sel===q.answer;mark();grade();};
+  if(q.done){mark();finish();}
+ }else{
+  const given=el("div",{className:"given"});q.given.forEach(g=>given.append(el("span",{className:"chip",textContent:g})));
+  given.append(el("span",{className:"chip",textContent:`${VARS[q.miss][1]} = ?`}));
+  const input=el("input",{type:"text",inputMode:"decimal",autocomplete:"off",placeholder:"Your answer"});input.setAttribute("aria-label",`Answer for question ${n+1}`);
+  const row=el("div",{className:"answer"},input,el("b",{textContent:VARS[q.miss][2]}),check);
+  check.onclick=()=>{if(q.done)return;const raw=input.value.trim().replace(/,(?=\d{3}(\D|$))/g,"");
+   if(!/^-?(\d+\.?\d*|\.\d+)$/.test(raw))return toast("Type a number only, for example 12.5");
+   const v=Number(raw),close=t=>Math.abs(v-t)<=.005+1e-9;
+   q.chosen=raw;q.done=true;q.correct=close(q.answer)||close(q.exact);input.disabled=true;tools.hidden=true;grade();};
+  input.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();check.click();}};
+  const tools=el("div",{className:"tools"}),extra=el("div");
+  const padBtn=el("button",{type:"button",className:"ghost",textContent:"✏️ Scratch Pad"}),keyBtn=el("button",{type:"button",className:"ghost",textContent:"🔢 Keypad"});
+  let pad=null,keys=null;
+  padBtn.onclick=()=>{if(pad){pad.hidden=!pad.hidden;}else{pad=scratchPad();extra.append(pad);pad.start();}};
+  keyBtn.onclick=()=>{if(keys){keys.hidden=!keys.hidden;return;}keys=el("div",{className:"keys"});
+   ["7","8","9","4","5","6","1","2","3",".","0","⌫"].forEach(k=>{const b=el("button",{type:"button",className:"ghost",textContent:k});
+    b.onclick=()=>{if(input.disabled)return;input.value=k==="⌫"?input.value.slice(0,-1):input.value+k;sound("click");};keys.append(b);});extra.prepend(keys);};
+  tools.append(el("div",{className:"row"},padBtn,keyBtn),extra);
+  box.append(given,row,tools,fb);
+  if(q.done){input.value=q.chosen;input.disabled=true;tools.hidden=true;finish();}
+ }
+ return box;
+}
+function scratchPad(){
+ const wrap=el("div",{className:"pad"}),c=el("canvas"),clear=el("button",{type:"button",className:"ghost",textContent:"Clear Pad"});
+ wrap.append(c,el("div",{className:"row"},clear));let x,down=false,last;
+ wrap.start=()=>{const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;x=c.getContext("2d");x.scale(d,d);x.lineCap="round";x.strokeStyle="#14233c";};
+ const pos=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.clientWidth/r.width,(e.clientY-r.top)*c.clientHeight/r.height];};
+ c.onpointerdown=e=>{down=true;last=pos(e);c.setPointerCapture(e.pointerId);};
+ c.onpointermove=e=>{if(!down)return;const p=pos(e);x.lineWidth=e.pointerType==="pen"?1+e.pressure*4:2.5;x.beginPath();x.moveTo(...last);x.lineTo(...p);x.stroke();last=p;};
+ c.onpointerup=c.onpointercancel=()=>down=false;
+ clear.onclick=()=>x.clearRect(0,0,c.width,c.height);return wrap;
+}
+function completePart(i){
+ state.parts[i]={items:live.items,score:live.items.filter(q=>q.correct).length};live=null;unsaved=true;
+ if(allDone()){state.finished=new Date().toISOString();record();announce();}
+ autoSave();renderNav();renderFoot(i,true);sound("badge");
+}
+function renderFoot(i,fresh){
+ const f=$("foot");f.replaceChildren();const p=state.parts[i];
+ const wrap=el("div",{className:"center"},el("h2",{textContent:`Part ${i+1} complete: ${p.score}/${CONFIG.perPart}`}),el("div",{className:"badges"},badgeCanvas(i)));
+ if(fresh&&isMaster())wrap.querySelector(".badges").append(badgeCanvas("master"));
+ const save=el("button",{type:"button",className:"ghost",textContent:"💾 Save Progress File",onclick:saveFile});
+ const nxt=state.parts.findIndex(x=>!x),go=el("button",{type:"button",textContent:nxt<0?"See My Summary 🏆":`Continue to Part ${nxt+1} ▶`});
+ go.onclick=()=>{sound("click");show(nxt<0?4:nxt);};
+ wrap.append(el("div",{className:"muted",textContent:"Progress is saved on this device. Save a file to continue on another device."}),el("div",{className:"row center"},save,go));
+ f.append(wrap);if(fresh)setTimeout(()=>wrap.scrollIntoView({behavior:"smooth",block:"center"}),150);
+}
+
+/* ---------- Summary and PNG ---------- */
+const loadImg=src=>new Promise(res=>{if(!src)return res(null);const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src;});
+let pngCanvas=null,drawJob=0;
+async function renderSummary(){
+ if(!allDone())return;const job=++drawJob,photo=await loadImg(selfie);if(job!==drawJob)return;
+ const css=getComputedStyle(document.body),col=n=>css.getPropertyValue(n).trim();
+ const W=1200,H=1700,c=el("canvas",{width:W,height:H}),x=c.getContext("2d"),score=total(),passed=score>=CONFIG.pass,master=isMaster(),s=stats();
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,col("--bg1"));g.addColorStop(1,col("--bg2"));x.fillStyle=g;x.fillRect(0,0,W,H);
+ const box=(bx,by,bw,bh,fill)=>{x.fillStyle=fill;x.beginPath();x.moveTo(bx+24,by);x.arcTo(bx+bw,by,bx+bw,by+bh,24);x.arcTo(bx+bw,by+bh,bx,by+bh,24);x.arcTo(bx,by+bh,bx,by,24);x.arcTo(bx,by,bx+bw,by,24);x.fill();};
+ box(30,30,W-60,H-60,col("--card"));
+ x.textAlign="center";x.textBaseline="middle";const ink=col("--text"),muted=col("--muted");
+ x.fillStyle=col("--accent");fitText(x,"Impulse & Momentum Challenge",W/2,100,1080,60,800);
+ x.fillStyle=muted;fitText(x,"★ Christmas Activity Summary ★",W/2,160,1000,28,600);
+ /* selfie */
+ const px=80,py=210,ps=400;box(px,py,ps,ps,col("--line"));
+ if(photo){x.save();x.beginPath();x.rect(px+8,py+8,ps-16,ps-16);x.clip();x.drawImage(photo,px+8,py+8,ps-16,ps-16);x.restore();}
+ else{x.fillStyle=muted;fitText(x,"No selfie added",px+ps/2,py+ps/2,ps-40,30,600);}
+ if(master)drawBadge(x,px+ps-55,py+ps-70,92,"master");
+ /* details */
+ x.textAlign="left";let y=240;
+ x.fillStyle=ink;fitText(x,state.name,550,y,570,48,800);
+ x.fillStyle=muted;fitText(x,`Grade ${state.grade} · Section ${state.section}`,550,y+55,570,30,600);
+ fitText(x,"Finished: "+new Date(state.finished).toLocaleString(),550,y+98,570,24,500);
+ x.fillStyle=ink;fitText(x,`${score} / ${4*CONFIG.perPart}`,550,y+190,570,92,800);
+ box(550,y+260,570,96,passed?"#1c7c46":"#b3362c");x.fillStyle="#fff";x.textAlign="center";
+ fitText(x,passed?"PASSED":"NOT YET PASSED",835,y+309,530,50,800);
+ x.textAlign="left";x.fillStyle=muted;fitText(x,`Passing score: ${CONFIG.pass}/20${master?" · MASTER: no errors!":""}`,550,y+390,570,24,600);
+ /* parts */
+ y=680;x.fillStyle=ink;fitText(x,"Task Completion",80,y,500,36,800);
+ state.parts.forEach((p,i)=>{const ry=y+55+i*58;x.fillStyle=PARTS[i].color;box(80,ry-23,1040,48,PARTS[i].color);x.fillStyle="#fff";
+  fitText(x,`✔ Part ${i+1}: ${PARTS[i].title}`,105,ry+1,650,27,700);
+  const miss=p.items.map((q,n)=>q.correct?null:n+1).filter(Boolean);x.textAlign="right";
+  fitText(x,`${miss.length?"Review Q"+miss.join(", Q")+"   ":""}${p.score}/${CONFIG.perPart}`,1095,ry+1,400,25,700);x.textAlign="left";});
+ /* badges */
+ y=980;x.fillStyle=ink;fitText(x,"Badges Earned",80,y,500,36,800);
+ const ids=[0,1,2,3];if(master)ids.push("master");const gap=1040/ids.length;
+ ids.forEach((id,k)=>drawBadge(x,80+gap*(k+.5),y+145,Math.min(110,gap/2-6),id));
+ /* database */
+ y=1300;x.textAlign="left";x.fillStyle=ink;fitText(x,"Activity Database (this device)",80,y,800,36,800);
+ x.fillStyle=ink;fitText(x,`Times completed on this device (all students): ${s.all}`,80,y+52,1040,27,600);
+ fitText(x,`Times completed by you: ${s.mine.length}   ·   This is attempt #${s.attempt||"–"}   ·   Best score: ${s.best}/20`,80,y+92,1040,27,600);
+ x.fillStyle=muted;s.mine.slice(-4).forEach((r,k)=>fitText(x,`Attempt ${s.mine.indexOf(r)+1}:  ${new Date(r.finished).toLocaleString()}  —  ${r.score}/20  (${r.passed?"Passed":"Not passed"})`,80,y+142+k*36,1040,23,500));
+ x.textAlign="center";fitText(x,"Activity reference: "+state.id.toUpperCase(),W/2,H-62,1000,20,500);
+ pngCanvas=c;$("pngPreview").src=c.toDataURL("image/png");
+ $("sumTitle").textContent=`${passed?"🎉 Passed":"Keep practicing"}: ${score}/20`;
+ $("sumBadges").replaceChildren(...ids.map(badgeCanvas));
+}
+function downloadSummary(){if(!pngCanvas)return;
+ if(!selfie&&!downloadSummary.warned){downloadSummary.warned=true;return toast("No selfie yet. Add one above, or press the button again to download without it.");}
+ pngCanvas.toBlob(b=>{download(b,`ImpulseMomentum_Summary_${slug(state.name)}_${state.section}.png`);toast("Summary PNG downloaded.");},"image/png");sound("badge");}
+/* Lets a landing page read the result (no photo is shared) */
+function announce(){const r={type:"activity-complete",activity:"impulse-momentum",name:state.name,grade:state.grade,section:state.section,score:total(),total:20,passed:total()>=CONFIG.pass,master:isMaster(),parts:state.parts.map(p=>p.score),finished:state.finished,timesDone:db().length};
+ store.set(KEY_LAST,r);if(window.parent!==window)window.parent.postMessage(r,location.origin==="null"?"*":location.origin);}
+
+/* ---------- Wire up ---------- */
+$("theme").onchange=e=>setTheme(e.target.value);
+$("song").onchange=playSong;$("vol").oninput=setVol;
+$("sfx").onclick=e=>{sfxOn=!sfxOn;e.target.textContent="Sounds: "+(sfxOn?"On":"Off");e.target.setAttribute("aria-pressed",String(sfxOn));sound("click");};
+$("start").onclick=()=>{const name=$("name").value.trim(),grade=$("grade").value,section=$("section").value;
+ if(!name){$("name").focus();return toast("Please write your name.");}
+ if(!grade)return toast("Please choose your grade.");if(!section)return toast("Please choose your section.");
+ const old=readPacket(store.get(KEY_SAVE));
+ if(old&&old.state.parts.some(p=>!p)&&!confirm("Unfinished progress is saved on this device. Starting a new activity will replace it after you finish Part 1. Continue?"))return;
+ state=newState(name,grade,section);live=null;unsaved=false;sound("badge");enter();};
+$("resume").onclick=()=>{const d=readPacket(store.get(KEY_SAVE));d?restore(d):toast("No valid saved progress found.");};
+$("loadBtn").onclick=()=>$("loadFile").click();
+$("loadFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+ try{const d=readPacket(JSON.parse(await f.text()));if(!d)throw 0;restore(d);autoSave();}catch(err){toast("That is not a valid saved file for this activity.");}};
+$("camOpen").onclick=openCam;$("camSnap").onclick=snap;$("camUpload").onclick=()=>$("camFile").click();
+$("camFile").onchange=e=>{upload(e.target.files[0]);e.target.value="";};
+$("download").onclick=downloadSummary;$("saveSum").onclick=saveFile;$("csv").onclick=exportCSV;
+$("again").onclick=()=>{if(unsaved&&!confirm("Have you downloaded your summary? Start a new attempt?"))return;
+ state=null;live=null;selfie="";unsaved=false;downloadSummary.warned=false;stopCam();$("selfieHome").append($("selfieBox"));$("selfieBox").hidden=false;showPhoto();
+ $("activity").hidden=true;$("setup").hidden=false;$("resume").hidden=true;dbLine();window.scrollTo({top:0});};
+addEventListener("beforeunload",e=>{if(state&&live&&live.items.some(q=>q.done)){e.preventDefault();e.returnValue="";}});
+
+(function init(){
+ const q=new URLSearchParams(location.search),pref=store.get(KEY_PREF);
+ $("selfieHome").append($("selfieBox"));
+ setTheme(q.get("theme")||(pref&&pref.theme)||"santa");
+ const home=q.get("home")||CONFIG.home;
+ try{const u=new URL(home,location.href);if(u.protocol===location.protocol&&u.host===location.host)$("home").href=u.href;}catch(e){}
+ if(q.get("name"))$("name").value=q.get("name").slice(0,40);
+ if(["10","11"].includes(q.get("grade")))$("grade").value=q.get("grade");
+ if(SECTIONS.includes(q.get("section")))$("section").value=q.get("section");
+ const saved=readPacket(store.get(KEY_SAVE));
+ if(saved){$("resume").hidden=false;$("resume").textContent=`Resume: ${saved.state.name} (${saved.state.parts.filter(Boolean).length}/4 parts)`;}
+ dbLine();
+})();
+</script>
+</body>
+</html>
